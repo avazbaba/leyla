@@ -1,9 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Leyla Döner – Digital Menu Board</title>
 
     <style>
@@ -21,8 +21,7 @@
             box-sizing: border-box;
         }
 
-        html,
-        body {
+        html, body {
             width: 100%;
             height: 100%;
             margin: 0;
@@ -33,9 +32,6 @@
         body {
             display: flex;
             flex-direction: column;
-            padding-top: 2vh;
-            padding-bottom: 2vh;
-            /* Keep content clear of TV edges that may be cropped by overscan. */
             padding: 3vh 4vw;
             background: var(--background-dark);
             color: var(--text-white);
@@ -49,9 +45,6 @@
             background: radial-gradient(circle, #222222 0%, #000000 100%);
         }
 
-        /*
-         * Header
-         */
         .top-info-bar {
             flex: 0 0 auto;
             display: flex;
@@ -68,14 +61,10 @@
             white-space: nowrap;
         }
 
-        /*
-         * Main slide
-         */
         .slide {
             display: none;
             flex: 1;
             min-height: 0;
-            padding: 1vh 1.5vw 0;
             padding: 1vh 0 0;
             animation: fade-in var(--transition-speed);
         }
@@ -86,18 +75,10 @@
         }
 
         @keyframes fade-in {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        /*
-         * Three menu columns
-         */
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -113,9 +94,6 @@
             min-height: 0;
         }
 
-        /*
-         * Section headings
-         */
         h2 {
             flex: 0 0 auto;
             margin: 0.35vh 0;
@@ -129,9 +107,6 @@
             text-transform: uppercase;
         }
 
-        /*
-         * Menu items
-         */
         .item-container {
             flex: 0 0 auto;
             margin-bottom: 0.25vh;
@@ -156,7 +131,6 @@
 
         .price {
             flex: 0 0 auto;
-            padding-left: 0;
             color: var(--primary-yellow);
             font-family: Arial, sans-serif;
             font-size: min(3vh, 1.68vw);
@@ -174,10 +148,6 @@
             line-height: 1.1;
         }
 
-        /*
-         * Images use all remaining space in each column.
-         * object-fit: contain keeps the complete image visible.
-         */
         .img-box {
             flex: 1 1 auto;
             min-height: 0;
@@ -197,6 +167,7 @@
             min-height: 0;
             object-fit: contain;
         }
+
         .new-label {
             display: inline-block;
             background: #e62e00;
@@ -209,7 +180,29 @@
             vertical-align: middle;
         }
 
-        /* Size text against both screen dimensions to limit wrapping on narrower TVs. */
+        .offer-label {
+            display: inline-block;
+            background: var(--primary-yellow);
+            color: #000000;
+            border-radius: 0.25rem;
+            padding: 0.12rem 0.35rem;
+            font-size: 0.6em;
+            font-weight: 900;
+            vertical-align: middle;
+            margin-left: 0.25rem;
+        }
+
+        .old-price {
+            color: #aaaaaa;
+            text-decoration: line-through;
+            font-size: 0.68em;
+            font-weight: normal;
+            margin-right: 0.25rem;
+        }
+
+        .offer-price {
+            color: var(--primary-yellow);
+        }
     </style>
 </head>
 
@@ -225,22 +218,18 @@
 </header>
 
 <main id="slide1" class="slide active">
-
     <div class="menu-grid">
 
-        <!-- Column 1 -->
+        <!-- COLUMN 1 -->
         <section class="col">
-
             <h2>Kebab &amp; Brot</h2>
 
             <div class="item-container">
                 <div class="item">
-                    <span class="item-name">01. Kebab</span>
-                    <span class="price">7,00 €</span>
+                    <span class="item-name">01. Kebab <span class="offer-label">ANGEBOT</span></span>
+                    <span class="price offer-price"><span class="old-price">7,00 €</span>4,50 €</span>
                 </div>
-                <div class="description">
-                    im Fladenbrot mit Salat &amp; Soße
-                </div>
+                <div class="description">im Fladenbrot mit Salat &amp; Soße</div>
             </div>
 
             <div class="item-container">
@@ -248,9 +237,7 @@
                     <span class="item-name">02. Super Kebab XXL</span>
                     <span class="price">8,00 €</span>
                 </div>
-                <div class="description">
-                    mit extra Fleisch &amp; Salat
-                </div>
+                <div class="description">mit extra Fleisch &amp; Salat</div>
             </div>
 
             <div class="item-container">
@@ -258,9 +245,7 @@
                     <span class="item-name">03. Kebab Halloumi</span>
                     <span class="price">8,50 €</span>
                 </div>
-                <div class="description">
-                    mit Halloumikäse, Salat &amp; Soße
-                </div>
+                <div class="description">mit Halloumikäse, Salat &amp; Soße</div>
             </div>
 
             <div class="item-container">
@@ -268,9 +253,7 @@
                     <span class="item-name">04. Kebab Käse</span>
                     <span class="price">8,00 €</span>
                 </div>
-                <div class="description">
-                    mit Weichkäse &amp; Salat
-                </div>
+                <div class="description">mit Weichkäse &amp; Salat</div>
             </div>
 
             <div class="item-container">
@@ -278,9 +261,7 @@
                     <span class="item-name">05. Hawaii Kebab</span>
                     <span class="price">8,00 €</span>
                 </div>
-                <div class="description">
-                    mit Ananas, Salat &amp; Soße
-                </div>
+                <div class="description">mit Ananas, Salat &amp; Soße</div>
             </div>
 
             <div class="item-container">
@@ -288,9 +269,7 @@
                     <span class="item-name">06. Kebab Teller Brot</span>
                     <span class="price">12,00 €</span>
                 </div>
-                <div class="description">
-                    mit Fladenbrot, Salat &amp; Soße
-                </div>
+                <div class="description">mit Fladenbrot, Salat &amp; Soße</div>
             </div>
 
             <div class="item-container">
@@ -298,9 +277,7 @@
                     <span class="item-name">07. Kebab Teller Pommes</span>
                     <span class="price">12,00 €</span>
                 </div>
-                <div class="description">
-                    mit Pommes, Salat &amp; Soße
-                </div>
+                <div class="description">mit Pommes, Salat &amp; Soße</div>
             </div>
 
             <div class="item-container">
@@ -308,9 +285,7 @@
                     <span class="item-name">08. Kebab Teller Nudeln</span>
                     <span class="price">12,00 €</span>
                 </div>
-                <div class="description">
-                    mit Nudeln, Salat &amp; Soße
-                </div>
+                <div class="description">mit Nudeln, Salat &amp; Soße</div>
             </div>
 
             <div class="item-container">
@@ -318,9 +293,7 @@
                     <span class="item-name">09. Kebab Teller Fleisch</span>
                     <span class="price">15,00 €</span>
                 </div>
-                <div class="description">
-                    nur mit Fleisch &amp; Soße
-                </div>
+                <div class="description">nur mit Fleisch &amp; Soße</div>
             </div>
 
             <div class="item-container">
@@ -328,20 +301,16 @@
                     <span class="item-name">10. Schnitzel Brot</span>
                     <span class="price">7,00 €</span>
                 </div>
-                <div class="description">
-                    im Fladenbrot mit Salat &amp; Soße
-                </div>
+                <div class="description">im Fladenbrot mit Salat &amp; Soße</div>
             </div>
 
             <div class="img-box">
                 <!-- <img src="2.png" alt="Kebab-Angebot"> -->
             </div>
-
         </section>
 
-        <!-- Column 2 -->
+        <!-- COLUMN 2 -->
         <section class="col">
-
             <h2>Dürüm &amp; Box</h2>
 
             <div class="item-container">
@@ -349,9 +318,7 @@
                     <span class="item-name">11. Dürüm Kebab</span>
                     <span class="price">8,00 €</span>
                 </div>
-                <div class="description">
-                    Teigrolle mit Fleisch, Salat &amp; Soße
-                </div>
+                <div class="description">Teigrolle mit Fleisch, Salat &amp; Soße</div>
             </div>
 
             <div class="item-container">
@@ -359,9 +326,7 @@
                     <span class="item-name">12. Lahmacun Fleisch</span>
                     <span class="price">9,00 €</span>
                 </div>
-                <div class="description">
-                    Türkische Pizza mit Fleisch, Salat &amp; Soße
-                </div>
+                <div class="description">Türkische Pizza mit Fleisch, Salat &amp; Soße</div>
             </div>
 
             <div class="item-container">
@@ -369,9 +334,7 @@
                     <span class="item-name">13. Lahmacun Salat</span>
                     <span class="price">6,00 €</span>
                 </div>
-                <div class="description">
-                    Türkische Pizza mit Salat &amp; Soße
-                </div>
+                <div class="description">Türkische Pizza mit Salat &amp; Soße</div>
             </div>
 
             <div class="item-container">
@@ -379,9 +342,7 @@
                     <span class="item-name">14. Box Pommes</span>
                     <span class="price">7,00 €</span>
                 </div>
-                <div class="description">
-                    mit Pommes, Salat und Fleisch
-                </div>
+                <div class="description">mit Pommes, Salat und Fleisch</div>
             </div>
 
             <div class="item-container">
@@ -389,9 +350,7 @@
                     <span class="item-name">15. Box Nudeln</span>
                     <span class="price">7,00 €</span>
                 </div>
-                <div class="description">
-                    mit Nudeln, Salat und Fleisch
-                </div>
+                <div class="description">mit Nudeln, Salat und Fleisch</div>
             </div>
 
             <div class="item-container">
@@ -399,9 +358,7 @@
                     <span class="item-name">16. Box nur Fleisch</span>
                     <span class="price">10,00 €</span>
                 </div>
-                <div class="description">
-                    nur Fleisch &amp; Soße
-                </div>
+                <div class="description">nur Fleisch &amp; Soße</div>
             </div>
 
             <h2>Pizza (28 cm)</h2>
@@ -411,10 +368,7 @@
                     <span class="item-name">17. Pizza Leyla</span>
                     <span class="price">10,00 €</span>
                 </div>
-                <div class="description">
-                    mit Dönerfleisch, Zwiebeln, Käse, Kräuter- oder
-                    Knoblauchsoße
-                </div>
+                <div class="description">mit Dönerfleisch, Zwiebeln, Käse, Kräuter- oder Knoblauchsoße</div>
             </div>
 
             <div class="item-container">
@@ -422,9 +376,7 @@
                     <span class="item-name">18. Pizza Salami</span>
                     <span class="price">10,00 €</span>
                 </div>
-                <div class="description">
-                    mit Rindersalami &amp; Käse
-                </div>
+                <div class="description">mit Rindersalami &amp; Käse</div>
             </div>
 
             <div class="item-container">
@@ -432,20 +384,16 @@
                     <span class="item-name">19. Pizza Margherita</span>
                     <span class="price">10,00 €</span>
                 </div>
-                <div class="description">
-                    Tomatensoße &amp; Käse
-                </div>
+                <div class="description">Tomatensoße &amp; Käse</div>
             </div>
 
             <div class="img-box">
                 <!-- <img src="2.png" alt="Dürüm-Angebot"> -->
             </div>
-
         </section>
 
-        <!-- Column 3 -->
+        <!-- COLUMN 3 -->
         <section class="col">
-
             <h2>Pizza &amp; Spezialitäten</h2>
 
             <div class="item-container">
@@ -453,9 +401,7 @@
                     <span class="item-name">20. Pizza Veggie</span>
                     <span class="price">10,00 €</span>
                 </div>
-                <div class="description">
-                    mit Mais, Zwiebeln, Peperoni, Oliven und Tomaten
-                </div>
+                <div class="description">mit Mais, Zwiebeln, Peperoni, Oliven und Tomaten</div>
             </div>
 
             <div class="item-container">
@@ -463,10 +409,7 @@
                     <span class="item-name">21. Pizza Hawaii</span>
                     <span class="price">10,00 €</span>
                 </div>
-                <div class="description">
-                    mit Dönerfleisch, Zwiebeln, Ananas, Käse, Kräuter- oder
-                    Knoblauchsoße
-                </div>
+                <div class="description">mit Dönerfleisch, Zwiebeln, Ananas, Käse, Kräuter- oder Knoblauchsoße</div>
             </div>
 
             <div class="item-container">
@@ -474,25 +417,23 @@
                     <span class="item-name">22. Pizza Thunfisch</span>
                     <span class="price">10,00 €</span>
                 </div>
-                <div class="description">
-                    mit Thunfisch &amp; Zwiebeln
-                </div>
+                <div class="description">mit Thunfisch &amp; Zwiebeln</div>
             </div>
-            
+
             <div class="item-container">
                 <div class="item">
                     <span class="item-name"><span class="new-label">NEU</span> Pizza Hotdog</span>
                     <span class="price">10,00 €</span>
                 </div>
             </div>
-            
+
             <div class="item-container">
                 <div class="item">
                     <span class="item-name"><span class="new-label">NEU</span> Pizza Schinken</span>
                     <span class="price">10,00 €</span>
                 </div>
-            </div>         
-            
+            </div>
+
             <div class="item-container">
                 <div class="item">
                     <span class="item-name"><span class="new-label">NEU</span> Pizza Sucuk</span>
@@ -505,9 +446,7 @@
                     <span class="item-name">23. Schnitzel</span>
                     <span class="price">10,00 €</span>
                 </div>
-                <div class="description">
-                    im Fladenbrot mit 2 Schnitzeln
-                </div>
+                <div class="description">im Fladenbrot mit 2 Schnitzeln</div>
             </div>
 
             <div class="item-container">
@@ -515,9 +454,7 @@
                     <span class="item-name">24. Dürüm</span>
                     <span class="price">10,00 €</span>
                 </div>
-                <div class="description">
-                    mit Pommes
-                </div>
+                <div class="description">mit Pommes</div>
             </div>
 
             <div class="item-container">
@@ -525,9 +462,7 @@
                     <span class="item-name">25. Chicken Wrap</span>
                     <span class="price">8,00 €</span>
                 </div>
-                <div class="description">
-                    mit Nuggets, Salat und Soße
-                </div>
+                <div class="description">mit Nuggets, Salat und Soße</div>
             </div>
 
             <div class="item-container">
@@ -535,9 +470,7 @@
                     <span class="item-name">26. Fladenbrot</span>
                     <span class="price">2,00 €</span>
                 </div>
-                <div class="description">
-                    mit Soße
-                </div>
+                <div class="description">mit Soße</div>
             </div>
 
             <div class="item-container">
@@ -545,19 +478,15 @@
                     <span class="item-name">27. Schnitzel Dürüm</span>
                     <span class="price">8,00 €</span>
                 </div>
-                <div class="description">
-                    mit Salat und Soße
-                </div>
+                <div class="description">mit Salat und Soße</div>
             </div>
 
             <div class="img-box">
                 <!-- <img src="2.png" alt="Döner-Angebot"> -->
             </div>
-
         </section>
 
     </div>
-
 </main>
 
 </body>
